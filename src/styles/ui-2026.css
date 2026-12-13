@@ -1,0 +1,607 @@
+/* ------------------------------------------------------------------
+   2026-12-12 组件与动效（现代 Web 基线）
+   命令面板 / Toast / 骨架屏 / 分段控件 / 图谱工具条 / 滚动进场
+   ------------------------------------------------------------------ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------- 分段控件 ---------------- */
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-sunken);
+}
+
+.segmented-item {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.segmented-item:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.segmented-item.is-active,
+.segmented-item.is-active:hover {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------------- 图谱工具条 ---------------- */
+
+.graph-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.graph-search {
+  display: flex;
+  flex: 1 1 160px;
+  max-width: 220px;
+  margin: 0;
+}
+
+.graph-search input {
+  height: 32px;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.graph-zoom {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.graph-zoom .icon-button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.graph-zoom .icon-button:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.graph-zoom-value {
+  min-width: 52px;
+  height: 30px;
+  padding: 0 6px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.graph-toolbar-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.graph-toolbar-actions button {
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.graph-toolbar .icon-only {
+  width: 32px;
+  padding: 0;
+}
+
+.graph-stage {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+
+.graph-stage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--bg);
+}
+
+.graph-stage:fullscreen .graph-canvas {
+  flex: 1 1 auto;
+  height: auto;
+  border-radius: 0;
+}
+
+.graph-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 10px;
+  place-content: center;
+  justify-items: center;
+  padding: 24px;
+  border: 1px dashed var(--empty-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: center;
+}
+
+.graph-empty p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.graph-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------------- 折叠面板箭头 ---------------- */
+
+.chevron {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 160ms var(--ease);
+}
+
+.graph-section.is-open .chevron {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+.graph-section-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ---------------- Toast ---------------- */
+
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-forest);
+  font-size: 13px;
+  box-shadow: var(--shadow-hover);
+  animation: toast-in 220ms var(--ease) both;
+}
+
+.toast-error {
+  background: var(--err-ink);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- 骨架屏 ---------------- */
+
+.skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.skeleton-row {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-sunken) 25%,
+    var(--surface-hover) 45%,
+    var(--surface-sunken) 65%
+  );
+  background-size: 300% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------------- 微交互与进场 ---------------- */
+
+button {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    transform 120ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .graph-section {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes section-rise {
+  from {
+    transform: translateY(12px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-row,
+  .toast,
+  .graph-section {
+    animation: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+
+  button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .graph-toolbar-actions {
+    margin-left: 0;
+  }
+
+  .graph-search {
+    max-width: none;
+  }
+}
+
+/* ---------------- 命令面板 ---------------- */
+
+.palette {
+  width: min(560px, 92vw);
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -24px rgb(23 33 46 / 45%);
+}
+
+.palette::backdrop {
+  background: rgb(23 33 46 / 38%);
+}
+
+.palette-box {
+  display: flex;
+  flex-direction: column;
+  max-height: min(62vh, 540px);
+}
+
+.palette-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.palette-search input {
+  flex: 1 1 auto;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+}
+
+.palette-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.palette-results {
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.palette-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.palette-item.is-active {
+  background: var(--surface-hover);
+}
+
+.palette-kind {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.palette-kind-node {
+  color: var(--forest);
+}
+
+.palette-hint {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.palette-empty {
+  padding: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.palette-foot {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.palette-foot-dim {
+  margin-left: auto;
+}
+
+.palette-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.palette-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--hover-border);
+  color: var(--ink);
+}
+
+/* ---------------- 路由切换 ---------------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .palette-trigger {
+    display: none;
+  }
+
+  .palette {
+    margin-top: 8vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .graph-toolbar {
+    gap: 8px;
+  }
+
+  .graph-search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .graph-toolbar-actions {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .graph-toolbar-actions .btn-label {
+    display: none;
+  }
+
+  .graph-toolbar-actions button {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .graph-hint {
+    display: none;
+  }
+}
+
+/* ---------------- Tooltip（[data-tip]，悬停与键盘聚焦都可见） ---------------- */
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 40;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-forest);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 2px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+  [data-tip]::after {
+    display: none;
+  }
+}
+
+/* 缩放控件要允许 tooltip 溢出 */
+.graph-zoom {
+  overflow: visible;
+}
+
+.graph-zoom .icon-button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.graph-zoom .icon-button:last-child {
+  border-radius: 0 7px 7px 0;
+}

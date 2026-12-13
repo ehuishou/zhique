@@ -1,0 +1,2 @@
+export const ATTRIBUTOR_SYSTEM_PROMPT = ''
+export const ATTRIBUTOR_USER_PROMPT_TEMPLATE = ''

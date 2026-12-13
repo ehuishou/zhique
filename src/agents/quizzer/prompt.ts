@@ -1,0 +1,2 @@
+export const QUIZZER_SYSTEM_PROMPT = ''
+export const QUIZZER_USER_PROMPT_TEMPLATE = ''

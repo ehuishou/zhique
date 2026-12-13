@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+.env
+.env.local
+*.local
+.DS_Store
+.verification/
+
+# 本地设计评审截图与交付包，含个人标识，不随源码分发
+review/
+release/
+.impeccable/
+
+# 本地源码归档，与仓库内容重复
+knowledge-loop-src.zip
+*.zip
